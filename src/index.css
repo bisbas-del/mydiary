@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', 'Roboto', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f0f0f0;
+  color: #333333;
+}
+
+/* 스크롤바 스타일링 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1d1d6;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a6;
+}
+
+/* 뉴모피즘 스타일 유틸리티 */
+@layer utilities {
+  /* 튀어나온(Extruded) 효과 - 카드, 버튼 등 */
+  .neumorphism-extruded {
+    background: #f0f0f0;
+    box-shadow: 
+      8px 8px 16px rgba(0, 0, 0, 0.1),
+      -8px -8px 16px rgba(255, 255, 255, 1);
+  }
+
+  /* 눌린(Debossed) 효과 - 입력 필드, 눌린 버튼 등 */
+  .neumorphism-debossed {
+    background: #f0f0f0;
+    box-shadow: 
+      inset 6px 6px 12px rgba(0, 0, 0, 0.1),
+      inset -6px -6px 12px rgba(255, 255, 255, 1);
+  }
+
+  /* 작은 튀어나온 효과 */
+  .neumorphism-extruded-sm {
+    background: #f0f0f0;
+    box-shadow: 
+      4px 4px 8px rgba(0, 0, 0, 0.1),
+      -4px -4px 8px rgba(255, 255, 255, 1);
+  }
+
+  /* 작은 눌린 효과 */
+  .neumorphism-debossed-sm {
+    background: #f0f0f0;
+    box-shadow: 
+      inset 3px 3px 6px rgba(0, 0, 0, 0.1),
+      inset -3px -3px 6px rgba(255, 255, 255, 1);
+  }
+
+  /* 호버 시 더 강한 튀어나온 효과 */
+  .neumorphism-extruded:hover {
+    box-shadow: 
+      10px 10px 20px rgba(0, 0, 0, 0.12),
+      -10px -10px 20px rgba(255, 255, 255, 1);
+  }
+
+  /* 활성화된 버튼 효과 */
+  .neumorphism-extruded:active {
+    box-shadow: 
+      inset 4px 4px 8px rgba(0, 0, 0, 0.1),
+      inset -4px -4px 8px rgba(255, 255, 255, 1);
+  }
+}
+
+/* iOS-style - 라이트 테마 전용 */
+@layer components {
+  .ios-glass {
+    @apply bg-white backdrop-blur-sm border border-gray-200/80 shadow-ios;
+  }
+  .ios-btn {
+    @apply rounded-full px-4 py-2 text-sm font-medium bg-gray-100 hover:bg-gray-200 active:scale-[0.98] transition-all text-gray-800;
+  }
+  .ios-input {
+    @apply rounded-xl bg-gray-100 border border-gray-200 text-gray-900 placeholder-gray-500 focus:ring-2 focus:ring-blue-400/40 focus:border-blue-400 outline-none;
+  }
+  .safe-area-padding {
+    padding-top: env(safe-area-inset-top, 0);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+    padding-left: env(safe-area-inset-left, 0);
+    padding-right: env(safe-area-inset-right, 0);
+  }
+}
